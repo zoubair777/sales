@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Admin Dashboard
+</h2>
+
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="text-muted">
+                    Products
+                </div>
+
+                <h3>
+                    {{ products|length }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="text-muted">
+                    Sales
+                </div>
+
+                <h3>
+                    {{ sales|length }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="text-muted">
+                    Total Sales
+                </div>
+
+                <h3>
+                    {{ "%.2f"|format(total_sales) }}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ADD PRODUCT -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <h4>
+            Add Product
+        </h4>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('add_product') }}"
+            class="row g-2"
+        >
+
+            <div class="col-md-5">
+
+                <input
+                    class="form-control"
+                    name="name"
+                    placeholder="Product name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <input
+                    class="form-control"
+                    name="price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Price"
+                    required
+                >
+
+            </div>
+
+
+            <div class="col-md-2">
+
+                <input
+                    class="form-control"
+                    name="stock"
+                    type="number"
+                    min="0"
+                    placeholder="Stock"
+                    required
+                >
+
+            </div>
+
+
+            <div class="col-md-2">
+
+                <button
+                    class="btn btn-primary w-100"
+                    type="submit"
+                >
+                    Add Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- PRODUCTS -->
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h4>
+            Products
+        </h4>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-striped align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Name
+                        </th>
+
+                        <th>
+                            Price
+                        </th>
+
+                        <th>
+                            Stock
+                        </th>
+
+                        <th>
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for product in products %}
+
+                    <tr>
+
+                        <td>
+                            {{ product.id }}
+                        </td>
+
+                        <td>
+                            {{ product.name }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(product.price) }}
+                        </td>
+
+                        <td>
+                            {{ product.stock }}
+                        </td>
+
+                        <td class="text-end">
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'delete_product',
+                                    product_id=product.id
+                                ) }}"
+                                onsubmit="return confirm(
+                                    'Delete this product?'
+                                )"
+                            >
+
+                                <button
+                                    class="btn btn-sm btn-danger"
+                                    type="submit"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="text-center"
+                        >
+                            No products.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

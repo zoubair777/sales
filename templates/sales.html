@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Sales / Cashier
+</h2>
+
+
+<div class="row">
+
+    <div class="col-md-7">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h4>
+                    New Sale
+                </h4>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('create_sale') }}"
+                >
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Product
+                        </label>
+
+
+                        <select
+                            class="form-select"
+                            name="product_id"
+                            required
+                        >
+
+                            <option value="">
+                                Select product
+                            </option>
+
+
+                            {% for product in products %}
+
+                            <option
+                                value="{{ product.id }}"
+                                {% if product.stock <= 0 %}
+                                disabled
+                                {% endif %}
+                            >
+
+                                {{ product.name }}
+
+                                -
+
+                                {{ "%.2f"|format(product.price) }}
+
+                                -
+
+                                Stock:
+                                {{ product.stock }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Quantity
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="number"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-success btn-lg"
+                        type="submit"
+                    >
+                        Complete Sale
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-5">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h5>
+                    Cashier Permissions
+                </h5>
+
+
+                <ul>
+
+                    <li>
+                        Can make sales
+                    </li>
+
+                    <li>
+                        Can view products
+                    </li>
+
+                    <li>
+                        Cannot add products
+                    </li>
+
+                    <li>
+                        Cannot delete products
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Sales History
+</h2>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-striped">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Quantity
+                        </th>
+
+                        <th>
+                            Unit Price
+                        </th>
+
+                        <th>
+                            Total
+                        </th>
+
+                        <th>
+                            Cashier
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for sale in sales %}
+
+                    <tr>
+
+                        <td>
+                            {{ sale.id }}
+                        </td>
+
+                        <td>
+                            {{ sale.product_name }}
+                        </td>
+
+                        <td>
+                            {{ sale.quantity }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(sale.unit_price) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(sale.total) }}
+                        </td>
+
+                        <td>
+                            {{ sale.cashier }}
+                        </td>
+
+                        <td>
+                            {{ sale.created_at }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td
+                            colspan="7"
+                            class="text-center"
+                        >
+                            No sales yet.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "username": "admin",
+            "password": "scrypt:32768:8:1$dBjmcdlI82pZvr1R$be592a73b0bc62f57c916375941fed74229f4bc290c60f63f5bf99a7802159035386feffe6c11fa2ee406e715c1921cfd3111eef12a78b863c3fe49bc509f015",
+            "role": "admin"
+        },
+        {
+            "id": 2,
+            "username": "cashier",
+            "password": "scrypt:32768:8:1$3leLa0pYhktCjRQC$336cf7fff9420d4c7b4c3952c5c7b7cfbad4ea2b27386c92f8664991c509d904939f06f1de381c2c6cfe8eca2b1da4c693660033bc38cc412fa81974bf4826ac",
+            "role": "cashier"
+        }
+    ],
+    "products": [
+        {
+            "id": 1,
+            "name": "Example Product",
+            "price": 10.0,
+            "stock": 100
+        },
+        {
+            "id": 2,
+            "name": "asas",
+            "price": 142.0,
+            "stock": 189
+        }
+    ],
+    "sales": [
+        {
+            "id": 1,
+            "product_id": 2,
+            "product_name": "asas",
+            "quantity": 33,
+            "unit_price": 142.0,
+            "total": 4686.0,
+            "cashier": "cashier",
+            "created_at": "2026-08-26 18:03:00"
+        }
+    ]
+}
